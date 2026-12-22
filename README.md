@@ -24,3 +24,34 @@ A beginner-friendly interview practice website built with HTML, CSS and JavaScri
 
 ## Note
 This is a frontend learning project. Login and server-side user accounts are not included.
+
+## Project Features
+
+- Technical interview question practice
+- Aptitude question practice
+- HR interview preparation
+- Multiple-choice questions with explanations
+- Mock tests and score calculation
+- Progress tracking
+- Local Storage support
+- Responsive user interface
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Local Storage
+
+## How to Run
+
+1. Open the project folder in Visual Studio Code.
+2. Open index.html in your browser.
+3. Start practicing interview questions.
+
+## Project Purpose
+
+This project helps students prepare for technical,
+aptitude and HR interviews through an interactive
+web-based practice platform.
+
