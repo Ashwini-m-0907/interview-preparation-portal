@@ -324,3 +324,112 @@ footer{padding:24px max(calc((100% - 1120px)/2),24px);background:#20233a;color:#
     }
 }
 
+
+/* PR 06: Mock test interface improvements */
+
+.mock-section {
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(32, 35, 58, 0.05);
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.mock-section h2 {
+    line-height: 1.4;
+}
+
+.mock-controls {
+    gap: 12px;
+}
+
+.mock-controls select {
+    min-height: 42px;
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.mock-controls select:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.test-area {
+    margin-top: 12px;
+    padding-top: 24px;
+}
+
+.test-question {
+    padding: 18px 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color 0.2s ease,
+                background 0.2s ease;
+}
+
+.test-question:hover {
+    border-color: #d8d2ff;
+    background: #fcfbff;
+}
+
+.test-question p {
+    line-height: 1.6;
+    margin-top: 0;
+}
+
+.test-question label {
+    padding: 8px 10px;
+    border-radius: 7px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.test-question label:hover {
+    background: #f5f3ff;
+}
+
+.test-question input {
+    margin-right: 8px;
+    accent-color: var(--purple);
+}
+
+.test-result {
+    padding: 18px;
+    border-radius: 12px;
+    background: #f3f1ff;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .mock-section {
+        padding: 19px;
+    }
+
+    .mock-controls {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .mock-controls select {
+        max-width: 100%;
+    }
+
+    .test-question {
+        padding: 14px 10px;
+    }
+
+    .test-result {
+        padding: 14px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mock-controls select,
+    .test-question {
+        transition: none;
+    }
+}
+
