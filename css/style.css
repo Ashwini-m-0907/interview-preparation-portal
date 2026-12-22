@@ -433,3 +433,81 @@ footer{padding:24px max(calc((100% - 1120px)/2),24px);background:#20233a;color:#
     }
 }
 
+
+/* PR 07: Feedback and explanation improvements */
+
+.feedback {
+    display: block;
+    padding: 12px 14px;
+    margin-top: 16px;
+    border-radius: 10px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.feedback.good {
+    color: #18794e;
+    background: #eaf8f0;
+    border-left: 4px solid #27a66b;
+}
+
+.feedback.bad {
+    color: #b8323b;
+    background: #fff0f0;
+    border-left: 4px solid #e05b62;
+}
+
+.explanation {
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 4px solid var(--purple);
+    background: #f7f6ff;
+    color: #555b70;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.explanation strong {
+    color: var(--ink);
+}
+
+.practice-actions {
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    gap: 12px;
+}
+
+.practice-actions button {
+    min-height: 42px;
+}
+
+.feedback:empty,
+.explanation:empty {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .feedback,
+    .explanation {
+        padding: 13px;
+        font-size: 13px;
+    }
+
+    .practice-actions {
+        gap: 9px;
+    }
+
+    .practice-actions button {
+        flex: 1 1 auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feedback,
+    .explanation {
+        scroll-behavior: auto;
+    }
+}
+
