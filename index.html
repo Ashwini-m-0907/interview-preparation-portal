@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Preparation Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Prep<span>Ready</span></a>
+    <nav><a href="#dashboard">Dashboard</a><a href="#practice">Practice</a><a href="#mock-test">Mock Test</a></nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+        <h1>Prepare smarter.<br><span>Interview better.</span></h1>
+        <p class="hero-copy">Practice technical, aptitude and HR questions, take timed mock tests and track your progress in one place.</p>
+        <a class="primary-btn" href="#practice">Start practicing</a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-icon">✦</div>
+        <p class="muted">Your preparation snapshot</p>
+        <div class="snapshot"><strong id="heroAnswered">0</strong><span>Questions answered</span></div>
+        <div class="progress-track"><div id="heroProgress" class="progress-fill"></div></div>
+        <small>Keep learning a little every day.</small>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Your dashboard</h2></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><p>Questions answered</p><strong id="answeredCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Correct answers</p><strong id="correctCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><p>Mock tests completed</p><strong id="testsCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon blue">％</span><p>Accuracy</p><strong id="accuracyCount">0%</strong></article>
+      </div>
+    </section>
+
+    <section id="practice" class="section">
+      <div class="section-heading"><div><p class="eyebrow">LEARN BY DOING</p><h2>Choose a practice category</h2><p class="muted">Select a topic and practice sample interview questions.</p></div></div>
+      <div class="category-grid">
+        <button class="category-card selected" data-category="Technical"><span class="category-icon purple">⌘</span><strong>Technical</strong><small>HTML, CSS, JavaScript & networking</small><span class="card-link">Practice questions →</span></button>
+        <button class="category-card" data-category="Aptitude"><span class="category-icon orange">∑</span><strong>Aptitude</strong><small>Logical reasoning and quantitative basics</small><span class="card-link">Practice questions →</span></button>
+        <button class="category-card" data-category="HR"><span class="category-icon green">☺</span><strong>HR Interview</strong><small>Common HR and behavioral questions</small><span class="card-link">Practice questions →</span></button>
+      </div>
+
+      <div class="practice-panel">
+        <div class="practice-top"><div><p class="eyebrow" id="categoryLabel">TECHNICAL PRACTICE</p><h3 id="questionProgress">Question 1</h3></div><span class="pill" id="categoryPill">Technical</span></div>
+        <h2 id="questionText">Loading question...</h2>
+        <div id="answerOptions" class="options"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="practice-actions"><button id="nextQuestion" class="primary-btn" disabled>Next question →</button><button id="showAnswer" class="secondary-btn">Show explanation</button></div>
+        <p id="explanation" class="explanation hidden"></p>
+      </div>
+    </section>
+
+    <section id="mock-test" class="section mock-section">
+      <div><p class="eyebrow">CHECK YOUR KNOWLEDGE</p><h2>Quick mock test</h2><p class="muted">Take a short 5-question test from the selected category.</p></div>
+      <div class="mock-controls"><label for="testCategory">Category</label><select id="testCategory"><option>Technical</option><option>Aptitude</option><option>HR</option></select><button id="startTest" class="primary-btn">Start mock test</button></div>
+      <div id="testArea" class="test-area hidden"></div>
+    </section>
+  </main>
+
+  <footer><strong>PrepReady</strong><span>Built with HTML, CSS and JavaScript · Your practice stays in this browser.</span></footer>
+  <script src="js/questions.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
