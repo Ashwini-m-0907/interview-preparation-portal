@@ -220,3 +220,107 @@ footer{padding:24px max(calc((100% - 1120px)/2),24px);background:#20233a;color:#
   }
 }
 
+
+/* PR 05: Improve question card and answer options */
+
+.practice-panel {
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(32, 35, 58, 0.05);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.practice-panel:hover {
+    border-color: #dedaff;
+    box-shadow: 0 12px 30px rgba(32, 35, 58, 0.08);
+}
+
+.practice-top {
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.practice-panel h2 {
+    line-height: 1.6;
+    letter-spacing: -0.3px;
+}
+
+.options {
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 17px;
+    border-radius: 11px;
+    line-height: 1.5;
+    text-align: left;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.option:hover:not(:disabled) {
+    border-color: var(--purple);
+    background: #f8f7ff;
+    transform: translateX(3px);
+}
+
+.option:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+
+.option.correct {
+    border: 1px solid #27a66b;
+    background: #effaf4;
+}
+
+.option.wrong {
+    border: 1px solid #e05b62;
+    background: #fff3f3;
+}
+
+.feedback {
+    line-height: 1.6;
+    padding: 8px 0;
+}
+
+.explanation {
+    margin-top: 12px;
+    padding: 16px;
+    line-height: 1.7;
+    border-left: 3px solid var(--purple);
+}
+
+.practice-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .practice-panel {
+        padding: 19px;
+    }
+
+    .practice-panel h2 {
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    .option {
+        padding: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .practice-panel,
+    .option {
+        transition: none;
+    }
+
+    .option:hover:not(:disabled) {
+        transform: none;
+    }
+}
+
