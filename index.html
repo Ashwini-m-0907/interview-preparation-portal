@@ -17,7 +17,6 @@
       <a href="#practice">Practice</a>
       <a href="#mock-test">Mock Test</a>
 
-      <!-- Dark Mode Toggle -->
       <button
         type="button"
         id="themeToggle"
@@ -26,7 +25,6 @@
         🌙 Dark Mode
       </button>
 
-      <!-- Logout Button -->
       <button
         type="button"
         id="logoutButton"
@@ -43,7 +41,6 @@
       <div>
         <p class="eyebrow">YOUR CAREER STARTS HERE</p>
 
-        <!-- Dynamic Welcome Greeting -->
         <p class="welcome-greeting" id="welcomeGreeting">
           Welcome to PrepReady!
         </p>
@@ -83,6 +80,7 @@
         </div>
       </div>
 
+      <!-- Statistics -->
       <div class="stats-grid">
         <article class="stat-card">
           <p>Questions answered</p>
@@ -103,6 +101,34 @@
           <p>Accuracy</p>
           <strong id="accuracyCount">0%</strong>
         </article>
+      </div>
+
+      <!-- Student Profile Section -->
+      <div class="profile-panel">
+        <div class="profile-heading">
+          <div>
+            <p class="eyebrow">MY ACCOUNT</p>
+            <h2>Student Profile</h2>
+          </div>
+
+          <button
+            type="button"
+            id="editProfileButton"
+            class="profile-edit-btn">
+            Edit Profile
+          </button>
+        </div>
+
+        <div class="profile-details">
+          <div class="profile-avatar" id="profileAvatar">S</div>
+
+          <div class="profile-info">
+            <h3 id="profileName">Student Name</h3>
+            <p id="profileEmail">student@example.com</p>
+            <p id="profileCourse">Course: Not specified</p>
+            <p id="profileGoal">Career Goal: Not specified</p>
+          </div>
+        </div>
       </div>
 
       <!-- Recent Activity -->
@@ -234,6 +260,7 @@
   <script src="js/auth.js"></script>
   <script src="js/welcome.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/profile.js"></script>
 
 </body>
 </html>
