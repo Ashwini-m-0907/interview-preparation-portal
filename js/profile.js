@@ -1,3 +1,4 @@
+javascript
 // PrepReady - Student Profile
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -9,12 +10,42 @@ document.addEventListener("DOMContentLoaded", () => {
     const profileGoal = document.getElementById("profileGoal");
     const profileAvatar = document.getElementById("profileAvatar");
 
+    const completionPercentage = document.getElementById("completionPercentage");
+    const completionProgress = document.getElementById("completionProgress");
+    const completionMessage = document.getElementById("completionMessage");
+
     if (!editButton) return;
 
     // Load saved profile
     const savedProfile = JSON.parse(
         localStorage.getItem("prepReadyProfile") || "{}"
     );
+
+    // Calculate profile completion
+    function updateCompletion(profile) {
+        const fields = [
+            profile.name,
+            profile.email,
+            profile.course,
+            profile.goal
+        ];
+
+        const completedFields = fields.filter(
+            field => typeof field === "string" && field.trim() !== ""
+        ).length;
+
+        const percentage = (completedFields / fields.length) * 100;
+
+        completionPercentage.textContent = percentage + "%";
+        completionProgress.style.width = percentage + "%";
+
+        if (percentage === 100) {
+            completionMessage.textContent = "Excellent! Your profile is complete.";
+        } else {
+            completionMessage.textContent =
+                `You have completed ${completedFields} out of 4 profile details.`;
+        }
+    }
 
     function updateProfile(profile) {
         const name = profile.name || "Student Name";
@@ -30,8 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
             "Career Goal: " + (profile.goal || "Not specified");
 
         profileAvatar.textContent = name.charAt(0).toUpperCase();
+
+        updateCompletion(profile);
     }
 
+    // Display saved profile
     updateProfile(savedProfile);
 
     // Edit profile
@@ -71,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         updateProfile(profile);
+
         alert("Profile updated successfully!");
     });
 });

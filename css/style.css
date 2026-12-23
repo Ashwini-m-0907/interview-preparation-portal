@@ -929,3 +929,43 @@ body.dark-mode .explanation {
         align-items: flex-start;
     }
 }
+css
+/* Task 5: Profile Completion Indicator */
+
+.profile-completion {
+    margin-top: 24px;
+}
+
+.completion-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--ink);
+}
+
+.completion-heading span {
+    color: var(--purple);
+    font-weight: 700;
+}
+
+.completion-track {
+    width: 100%;
+    height: 10px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.completion-fill {
+    height: 100%;
+    background: var(--purple);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.profile-completion p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
