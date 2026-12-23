@@ -799,3 +799,59 @@ a {
         font-size: 16px;
     }
 }
+/* Task 3: Dark Mode Theme */
+
+body.dark-mode {
+    --ink: #f1f2f8;
+    --muted: #b5b9ca;
+    --bg: #171827;
+    --line: #35374c;
+    --white: #24263a;
+}
+
+/* Main sections and cards */
+body.dark-mode .topbar,
+body.dark-mode .hero-card,
+body.dark-mode .stat-card,
+body.dark-mode .category-card,
+body.dark-mode .practice-panel,
+body.dark-mode .mock-section {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+/* Navigation */
+body.dark-mode nav a {
+    color: var(--muted);
+}
+
+/* Buttons */
+.theme-toggle {
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+body.dark-mode .theme-toggle {
+    background: #35374c;
+    color: #ffffff;
+    border-color: #555873;
+}
+
+/* Dark mode form and question elements */
+body.dark-mode .option,
+body.dark-mode .mock-controls select {
+    background: #24263a;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+body.dark-mode .explanation {
+    background: #303249;
+    color: var(--muted);
+}
