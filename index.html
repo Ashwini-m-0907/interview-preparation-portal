@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -21,7 +21,7 @@
         <a class="primary-btn" href="#practice">Start practicing</a>
       </div>
       <div class="hero-card">
-        <div class="hero-icon">âœ¦</div>
+        
         <p class="muted">Your preparation snapshot</p>
         <div class="snapshot"><strong id="heroAnswered">0</strong><span>Questions answered</span></div>
         <div class="progress-track"><div id="heroProgress" class="progress-fill"></div></div>
@@ -32,19 +32,31 @@
     <section id="dashboard" class="section">
       <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Your dashboard</h2></div></div>
       <div class="stats-grid">
-        <article class="stat-card"><span class="stat-icon purple">â–¤</span><p>Questions answered</p><strong id="answeredCount">0</strong></article>
-        <article class="stat-card"><span class="stat-icon green">âœ“</span><p>Correct answers</p><strong id="correctCount">0</strong></article>
-        <article class="stat-card"><span class="stat-icon orange">â—·</span><p>Mock tests completed</p><strong id="testsCount">0</strong></article>
-        <article class="stat-card"><span class="stat-icon blue">ï¼…</span><p>Accuracy</p><strong id="accuracyCount">0%</strong></article>
+        <article class="stat-card"><p>Questions answered</p><strong id="answeredCount">0</strong></article>
+        <article class="stat-card"><p>Correct answers</p><strong id="correctCount">0</strong></article>
+        <article class="stat-card"><p>Mock tests completed</p><strong id="testsCount">0</strong></article>
+        <article class="stat-card"><p>Accuracy</p><strong id="accuracyCount">0%</strong></article>
+      </div>
+      <div class="activity-panel">
+        <div class="activity-heading">
+          <div>
+            <p class="eyebrow">YOUR HISTORY</p>
+            <h2>Recent Activity</h2>
+          </div>
+          <span class="activity-badge">Latest updates</span>
+        </div>
+        <div id="activityList" class="activity-list" aria-live="polite">
+          <p class="activity-empty">No activity yet. Start practicing!</p>
+        </div>
       </div>
     </section>
 
     <section id="practice" class="section">
       <div class="section-heading"><div><p class="eyebrow">LEARN BY DOING</p><h2>Choose a practice category</h2><p class="muted">Select a topic and practice sample interview questions.</p></div></div>
       <div class="category-grid">
-        <button class="category-card selected" data-category="Technical"><span class="category-icon purple">âŒ˜</span><strong>Technical</strong><small>HTML, CSS, JavaScript & networking</small><span class="card-link">Practice questions â†’</span></button>
-        <button class="category-card" data-category="Aptitude"><span class="category-icon orange">âˆ‘</span><strong>Aptitude</strong><small>Logical reasoning and quantitative basics</small><span class="card-link">Practice questions â†’</span></button>
-        <button class="category-card" data-category="HR"><span class="category-icon green">â˜º</span><strong>HR Interview</strong><small>Common HR and behavioral questions</small><span class="card-link">Practice questions â†’</span></button>
+        <button class="category-card selected" data-category="Technical"><strong>Technical</strong><small>HTML, CSS, JavaScript & networking</small><span class="card-link">Practice questions</span></button>
+        <button class="category-card" data-category="Aptitude"><strong>Aptitude</strong><small>Logical reasoning and quantitative basics</small><span class="card-link">Practice questions</span></button>
+        <button class="category-card" data-category="HR"><strong>HR Interview</strong><small>Common HR and behavioral questions</small><span class="card-link">Practice questions</span></button>
       </div>
 
       <div class="practice-panel">
@@ -52,7 +64,7 @@
         <h2 id="questionText">Loading question...</h2>
         <div id="answerOptions" class="options"></div>
         <div id="feedback" class="feedback" aria-live="polite"></div>
-        <div class="practice-actions"><button id="nextQuestion" class="primary-btn" disabled>Next question â†’</button><button id="showAnswer" class="secondary-btn">Show explanation</button></div>
+        <div class="practice-actions"><button id="nextQuestion" class="primary-btn" disabled>Next question</button><button id="showAnswer" class="secondary-btn">Show explanation</button></div>
         <p id="explanation" class="explanation hidden"></p>
       </div>
     </section>
@@ -64,7 +76,7 @@
     </section>
   </main>
 
-  <footer><strong>PrepReady</strong><span>Built with HTML, CSS and JavaScript Â· Your practice stays in this browser.</span></footer>
+  <footer><strong>PrepReady</strong><span>Built with HTML, CSS and JavaScript - Your practice stays in this browser.</span></footer>
   <script src="js/questions.js"></script>
   <script src="js/script.js"></script>
 </body>

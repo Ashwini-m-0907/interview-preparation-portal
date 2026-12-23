@@ -4,6 +4,49 @@ let questionIndex = 0;
 let selectedAnswer = null;
 let stats = JSON.parse(localStorage.getItem("prepReadyStats")) || {answered:0,correct:0,tests:0};
 
+
+// PR 10: Recent Activity Tracker
+let activities = JSON.parse(localStorage.getItem("prepReadyActivity")) || [];
+
+function addActivity(message) {
+  activities.unshift({
+    message: message,
+    time: new Date().toLocaleString()
+  });
+
+  activities = activities.slice(0, 5);
+  localStorage.setItem("prepReadyActivity", JSON.stringify(activities));
+  renderActivity();
+}
+
+function renderActivity() {
+  const list = activityList;
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  if (activities.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "activity-empty";
+    empty.textContent = "No activity yet. Start practicing!";
+    list.appendChild(empty);
+    return;
+  }
+
+  activities.forEach(activity => {
+    const item = document.createElement("div");
+    item.className = "activity-item";
+
+    const message = document.createElement("strong");
+    message.textContent = activity.message;
+
+    const time = document.createElement("small");
+    time.textContent = activity.time;
+
+    item.append(message, time);
+    list.appendChild(item);
+  });
+}
 function saveStats(){ localStorage.setItem("prepReadyStats", JSON.stringify(stats)); updateDashboard(); }
 function updateDashboard(){
   $("answeredCount").textContent = stats.answered;
@@ -48,7 +91,7 @@ function chooseAnswer(index,button){
   }else{
     button.classList.add("wrong"); $("feedback").textContent="Not quite. Review the explanation."; $("feedback").classList.add("bad");
   }
-  stats.answered++; saveStats(); $("nextQuestion").disabled=false;
+  stats.answered++; addActivity("Answered a " + category + " practice question"); saveStats(); $("nextQuestion").disabled=false;
 }
 $("nextQuestion").addEventListener("click",()=>{questionIndex++;renderQuestion();});
 $("showAnswer").addEventListener("click",()=>{
@@ -84,10 +127,10 @@ $("startTest").addEventListener("click",()=>{
   form.addEventListener("submit",event=>{
     event.preventDefault(); let score=0;
     questions.forEach((q,i)=>{const picked=form.querySelector(`input[name="q${i}"]:checked`);if(picked&&Number(picked.value)===q.answer)score++;});
-    stats.tests++; stats.answered+=questions.length; stats.correct+=score; saveStats();
+    stats.tests++; stats.answered+=questions.length; stats.correct+=score; addActivity("Completed " + testCategory + " mock test - Score: " + score + "/" + questions.length); saveStats();
     const result=document.createElement("p"); result.className="test-result"; result.textContent=`Your score: ${score} / ${questions.length}`;
     form.replaceWith(result);
   });
   area.appendChild(form);
 });
-updateDashboard(); renderQuestion();
+updateDashboard(); renderActivity(); renderQuestion();
