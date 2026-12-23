@@ -7,23 +7,43 @@
   <title>Interview Preparation Portal</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <header class="topbar">
     <a class="brand" href="#">Prep<span>Ready</span></a>
+
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#dashboard">Dashboard</a>
       <a href="#practice">Practice</a>
       <a href="#mock-test">Mock Test</a>
-      <button type="button" id="logoutButton" class="logout-btn">Logout</button>
+
+      <!-- Dark Mode Toggle -->
+      <button
+        type="button"
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="Switch to dark mode">
+        🌙 Dark Mode
+      </button>
+
+      <!-- Logout Button -->
+      <button
+        type="button"
+        id="logoutButton"
+        class="logout-btn">
+        Logout
+      </button>
     </nav>
   </header>
 
   <main class="container">
+
+    <!-- Hero Section -->
     <section class="hero">
       <div>
         <p class="eyebrow">YOUR CAREER STARTS HERE</p>
 
-        <!-- Dynamic welcome greeting -->
+        <!-- Dynamic Welcome Greeting -->
         <p class="welcome-greeting" id="welcomeGreeting">
           Welcome to PrepReady!
         </p>
@@ -40,17 +60,21 @@
 
       <div class="hero-card">
         <p class="muted">Your preparation snapshot</p>
+
         <div class="snapshot">
           <strong id="heroAnswered">0</strong>
           <span>Questions answered</span>
         </div>
+
         <div class="progress-track">
           <div id="heroProgress" class="progress-fill"></div>
         </div>
+
         <small>Keep learning a little every day.</small>
       </div>
     </section>
 
+    <!-- Dashboard Section -->
     <section id="dashboard" class="section">
       <div class="section-heading">
         <div>
@@ -64,41 +88,51 @@
           <p>Questions answered</p>
           <strong id="answeredCount">0</strong>
         </article>
+
         <article class="stat-card">
           <p>Correct answers</p>
           <strong id="correctCount">0</strong>
         </article>
+
         <article class="stat-card">
           <p>Mock tests completed</p>
           <strong id="testsCount">0</strong>
         </article>
+
         <article class="stat-card">
           <p>Accuracy</p>
           <strong id="accuracyCount">0%</strong>
         </article>
       </div>
 
+      <!-- Recent Activity -->
       <div class="activity-panel">
         <div class="activity-heading">
           <div>
             <p class="eyebrow">YOUR HISTORY</p>
             <h2>Recent Activity</h2>
           </div>
+
           <span class="activity-badge">Latest updates</span>
         </div>
 
         <div id="activityList" class="activity-list" aria-live="polite">
-          <p class="activity-empty">No activity yet. Start practicing!</p>
+          <p class="activity-empty">
+            No activity yet. Start practicing!
+          </p>
         </div>
       </div>
     </section>
 
+    <!-- Practice Section -->
     <section id="practice" class="section">
       <div class="section-heading">
         <div>
           <p class="eyebrow">LEARN BY DOING</p>
           <h2>Choose a practice category</h2>
-          <p class="muted">Select a topic and practice sample interview questions.</p>
+          <p class="muted">
+            Select a topic and practice sample interview questions.
+          </p>
         </div>
       </div>
 
@@ -125,54 +159,81 @@
       <div class="practice-panel">
         <div class="practice-top">
           <div>
-            <p class="eyebrow" id="categoryLabel">TECHNICAL PRACTICE</p>
+            <p class="eyebrow" id="categoryLabel">
+              TECHNICAL PRACTICE
+            </p>
+
             <h3 id="questionProgress">Question 1</h3>
           </div>
+
           <span class="pill" id="categoryPill">Technical</span>
         </div>
 
         <h2 id="questionText">Loading question...</h2>
+
         <div id="answerOptions" class="options"></div>
+
         <div id="feedback" class="feedback" aria-live="polite"></div>
 
         <div class="practice-actions">
-          <button id="nextQuestion" class="primary-btn" disabled>Next question</button>
-          <button id="showAnswer" class="secondary-btn">Show explanation</button>
+          <button id="nextQuestion" class="primary-btn" disabled>
+            Next question
+          </button>
+
+          <button id="showAnswer" class="secondary-btn">
+            Show explanation
+          </button>
         </div>
 
         <p id="explanation" class="explanation hidden"></p>
       </div>
     </section>
 
+    <!-- Mock Test Section -->
     <section id="mock-test" class="section mock-section">
       <div>
         <p class="eyebrow">CHECK YOUR KNOWLEDGE</p>
         <h2>Quick mock test</h2>
-        <p class="muted">Take a short 5-question test from the selected category.</p>
+
+        <p class="muted">
+          Take a short 5-question test from the selected category.
+        </p>
       </div>
 
       <div class="mock-controls">
         <label for="testCategory">Category</label>
+
         <select id="testCategory">
           <option>Technical</option>
           <option>Aptitude</option>
           <option>HR</option>
         </select>
-        <button id="startTest" class="primary-btn">Start mock test</button>
+
+        <button id="startTest" class="primary-btn">
+          Start mock test
+        </button>
       </div>
 
       <div id="testArea" class="test-area hidden"></div>
     </section>
+
   </main>
 
+  <!-- Footer -->
   <footer>
     <strong>PrepReady</strong>
-    <span>Built with HTML, CSS and JavaScript - Your practice stays in this browser.</span>
+
+    <span>
+      Built with HTML, CSS and JavaScript - Your practice stays in this browser.
+    </span>
   </footer>
 
+  <!-- JavaScript Files -->
   <script src="js/questions.js"></script>
   <script src="js/script.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/welcome.js"></script>
+  <script src="js/theme.js"></script>
+
 </body>
 </html>
