@@ -784,3 +784,18 @@ a {
     outline: 2px solid #6857e8;
     outline-offset: 3px;
 }
+/* Dashboard Welcome Greeting */
+
+.welcome-greeting {
+    color: var(--purple);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .welcome-greeting {
+        font-size: 16px;
+    }
+}
