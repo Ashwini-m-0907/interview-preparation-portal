@@ -177,8 +177,16 @@
     const selected=filter?filter.value:"All";
     const search=$("historySearch");
     const term=search?search.value.trim().toLowerCase():"";
+    const sort=$("historySort");
+    const sortMode=sort?sort.value:"newest";
     if(!history.length){box.innerHTML='<p class="muted">No mock tests completed yet.</p>';return;}
     const filtered=history.filter(r=>(selected==="All"||r.category===selected)&&(!term||r.category.toLowerCase().includes(term)||new Date(r.date).toLocaleString().toLowerCase().includes(term)));
+    filtered.sort((a,b)=>{
+      if(sortMode==="oldest")return new Date(a.date)-new Date(b.date);
+      if(sortMode==="highest")return b.percentage-a.percentage;
+      if(sortMode==="lowest")return a.percentage-b.percentage;
+      return new Date(b.date)-new Date(a.date);
+    });
     if(!filtered.length){box.innerHTML='<p class="muted">No tests found for this category.</p>';return;}
     box.innerHTML=filtered.slice(0,10).map(r=>{
       const correctPct=r.total?Math.round(r.correct/r.total*100):0;
@@ -191,6 +199,7 @@
   }
   $("historyCategoryFilter")?.addEventListener("change",renderHistory);
   $("historySearch")?.addEventListener("input",renderHistory);
+  $("historySort")?.addEventListener("change",renderHistory);
   function updateQuestionCountOptions() {
     const categorySelect = $("testCategory");
     const countSelect = $("questionCount");
