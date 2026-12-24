@@ -990,3 +990,14 @@ css
 .answer-review-item p{margin:8px 0}
 .answer-review-item small{display:block;color:var(--muted);margin-top:8px}
 @media(max-width:430px){.answer-review-heading{flex-direction:column;gap:8px}}
+
+/* Mock test answer distribution */
+.answer-distribution{display:grid;gap:14px;margin:14px 0}
+.distribution-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
+.distribution-track{height:10px;background:#eeeefa;border-radius:20px;overflow:hidden}
+.distribution-track>div{height:100%;border-radius:20px;min-width:0}
+.distribution-correct{background:#27a66b}
+.distribution-wrong{background:#d94b55}
+.distribution-skipped{background:#e59a32}
+.accuracy-summary{background:#f0efff;padding:12px 15px;border-radius:9px;font-size:14px}
+@media(max-width:430px){.distribution-label{font-size:12px}}
