@@ -1,0 +1,112 @@
+/* PrepReady Mock Test & Analytics Module */
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const HISTORY_KEY = "prepReadyMockHistory";
+  const PASS_MARK = 40;
+  const topicLabels = {
+    Technical: ["HTML", "CSS", "JavaScript", "Networking", "HTML semantics"],
+    Aptitude: ["Percentages", "Number series", "Profit and loss", "Time and work", "Logical reasoning"],
+    HR: ["Self introduction", "Honesty", "Teamwork", "Feedback", "Company research"]
+  };
+  let state = null;
+  let timerId = null;
+  let history = loadHistory();
+
+  function loadHistory() {
+    try { const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); return Array.isArray(value) ? value : []; }
+    catch (_) { return []; }
+  }
+  function saveHistory() { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); renderHistory(); }
+  function formatTime(seconds) { const m = Math.floor(seconds / 60); const s = seconds % 60; return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; }
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function selectedQuestions(category, count) {
+    const source = category === "Mixed" ? [...questionBank.Technical, ...questionBank.Aptitude, ...questionBank.HR] : [...questionBank[category]];
+    return source.slice(0, Math.min(count, source.length)).map((q, i) => ({...q, category: category === "Mixed" ? (questionBank.Technical.includes(q) ? "Technical" : questionBank.Aptitude.includes(q) ? "Aptitude" : "HR") : category, topic: topicLabels[questionBank.Technical.includes(q) ? "Technical" : questionBank.Aptitude.includes(q) ? "Aptitude" : "HR"][ (questionBank.Technical.includes(q) ? questionBank.Technical : questionBank.Aptitude.includes(q) ? questionBank.Aptitude : questionBank.HR).indexOf(q)] || `Topic ${i+1}`}));
+  }
+  function showInstructions() {
+    const category = $("testCategory").value;
+    const duration = Number($("testDuration").value);
+    const count = Number($("questionCount").value);
+    const questions = selectedQuestions(category, count);
+    const area = $("testArea"); area.classList.remove("hidden");
+    area.innerHTML = `<div class="test-instructions"><p class="eyebrow">BEFORE YOU BEGIN</p><h3>${escapeHtml(category)} mock test</h3><p>This test contains <strong>${questions.length} questions</strong> and lasts <strong>${duration} minutes</strong>.</p><ul><li>Choose one answer for each question.</li><li>Use the question palette to move between questions.</li><li>Mark questions you want to review later.</li><li>Unanswered questions count as skipped.</li><li>The test submits automatically when the timer reaches zero.</li></ul><p class="muted">Your answers and test history are saved in this browser.</p><button type="button" class="primary-btn" id="beginMockTest">Start test</button></div>`;
+    $("beginMockTest").addEventListener("click", () => beginTest(category, duration, questions));
+    area.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function beginTest(category, duration, questions) {
+    clearInterval(timerId);
+    state = { category, questions, answers: Array(questions.length).fill(null), review: Array(questions.length).fill(false), index: 0, durationSeconds: duration*60, remaining: duration*60, startedAt: Date.now(), submitted: false };
+    renderTest(); timerId = setInterval(() => { if (!state || state.submitted) return; state.remaining -= 1; const timer = $("mockTimer"); if (timer) timer.textContent = formatTime(state.remaining); if (state.remaining <= 0) submitTest(true); }, 1000);
+  }
+  function renderTest() {
+    const area = $("testArea");
+    const answered = state.answers.filter(a => a !== null).length;
+    const q = state.questions[state.index];
+    area.innerHTML = `<div class="mock-live"><div class="mock-live-head"><div><span class="pill">${escapeHtml(state.category)}</span><h3>Mock test in progress</h3></div><div class="timer-box"><small>TIME LEFT</small><strong id="mockTimer">${formatTime(state.remaining)}</strong></div></div><div class="mock-progress"><div><span>Progress: ${answered}/${state.questions.length} answered</span><span>${Math.round(answered/state.questions.length*100)}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${answered/state.questions.length*100}%"></div></div></div><div class="mock-workspace"><aside class="question-sidebar"><strong>Question palette</strong><div class="question-palette">${state.questions.map((_,i)=>`<button type="button" class="palette-btn ${i===state.index?'current':''} ${state.answers[i]!==null?'answered':''} ${state.review[i]?'review':''}" data-goto="${i}" aria-label="Go to question ${i+1}">${i+1}</button>`).join("")}</div><p class="palette-legend"><span>● Answered</span><span>● Review</span><span>● Current</span></p><p class="unanswered-count">Unanswered: <strong>${state.questions.length-answered}</strong></p></aside><section class="question-stage"><p class="eyebrow">QUESTION ${state.index+1} OF ${state.questions.length}</p><h3>${escapeHtml(q.question)}</h3><div class="mock-options">${q.options.map((option,i)=>`<label class="mock-option ${state.answers[state.index]===i?'chosen':''}"><input type="radio" name="mockAnswer" value="${i}" ${state.answers[state.index]===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${escapeHtml(option)}</span></label>`).join("")}</div><div class="mock-question-actions"><button type="button" class="secondary-btn" id="markReview">${state.review[state.index]?'Remove review mark':'Mark for review'}</button><div><button type="button" class="secondary-btn" id="previousQuestion" ${state.index===0?'disabled':''}>Previous</button><button type="button" class="primary-btn" id="nextMockQuestion">${state.index===state.questions.length-1?'Finish':'Next'}</button></div></div></section></div><div class="mock-submit-row"><span>${state.questions.length-answered} question(s) unanswered</span><button type="button" class="danger-btn" id="manualSubmit">Submit test</button></div></div>`;
+    area.querySelectorAll('[data-goto]').forEach(btn=>btn.addEventListener('click',()=>{state.index=Number(btn.dataset.goto);renderTest();}));
+    area.querySelectorAll('input[name="mockAnswer"]').forEach(input=>input.addEventListener('change',()=>{state.answers[state.index]=Number(input.value);renderTest();}));
+    $("markReview").addEventListener("click",()=>{state.review[state.index]=!state.review[state.index];renderTest();});
+    $("previousQuestion").addEventListener("click",()=>{state.index=Math.max(0,state.index-1);renderTest();});
+    $("nextMockQuestion").addEventListener("click",()=>{if(state.index===state.questions.length-1){confirmSubmit();}else{state.index++;renderTest();}});
+    $("manualSubmit").addEventListener("click",confirmSubmit);
+  }
+  function confirmSubmit() {
+    const unanswered = state.answers.filter(a=>a===null).length;
+    if (window.confirm(`Submit this test now? ${unanswered} question(s) are unanswered.`)) submitTest(false);
+  }
+  function submitTest(auto) {
+    if (!state || state.submitted) return;
+    state.submitted = true; clearInterval(timerId);
+    const correct = state.questions.filter((q,i)=>state.answers[i]===q.answer).length;
+    const wrong = state.questions.filter((q,i)=>state.answers[i]!==null && state.answers[i]!==q.answer).length;
+    const skipped = state.questions.length-correct-wrong;
+    const percentage = Math.round(correct/state.questions.length*100);
+    const elapsed = Math.max(0,Math.round((Date.now()-state.startedAt)/1000));
+    const record = { id: `${Date.now()}-${Math.random().toString(16).slice(2,7)}`, date: new Date().toISOString(), category: state.category, total: state.questions.length, correct, wrong, skipped, percentage, durationSeconds: state.durationSeconds, timeTaken: Math.min(elapsed,state.durationSeconds), passed: percentage>=PASS_MARK, answers: state.answers.slice(), review: state.review.slice(), questions: state.questions.map(q=>({question:q.question,options:q.options,answer:q.answer,explanation:q.explanation,category:q.category,topic:q.topic})) , autoSubmitted:auto };
+    history.unshift(record); history=history.slice(0,50); saveHistory();
+    if (typeof stats !== "undefined") {
+      stats.tests += 1;
+      stats.answered += record.total;
+      stats.correct += record.correct;
+      if (typeof saveStats === "function") saveStats();
+    }
+    if (typeof addActivity === "function") addActivity(`Completed ${record.category} mock test — ${record.correct}/${record.total}`);
+    renderResult(record); state=null;
+  }
+  function renderResult(r) {
+    const categoryStats = ["Technical","Aptitude","HR"].map(cat=>{const qs=r.questions.map((q,i)=>({q,i})).filter(x=>x.q.category===cat); const right=qs.filter(x=>r.answers[x.i]===x.q.answer).length; return {cat,total:qs.length,right,pct:qs.length?Math.round(right/qs.length*100):0};}).filter(x=>x.total);
+    const topics = r.questions.map((q,i)=>({topic:q.topic,correct:r.answers[i]===q.answer,answered:r.answers[i]!==null}));
+    const topicMap={}; topics.forEach(t=>{topicMap[t.topic] ||= {total:0,correct:0};topicMap[t.topic].total++;if(t.correct)topicMap[t.topic].correct++;});
+    const ranked=Object.entries(topicMap).map(([topic,v])=>({topic,pct:Math.round(v.correct/v.total*100)}));
+    const strong=ranked.filter(x=>x.pct>=60).sort((a,b)=>b.pct-a.pct); const weak=ranked.filter(x=>x.pct<60).sort((a,b)=>a.pct-b.pct);
+    const previous=history[1];
+    $("testArea").innerHTML=`<div class="result-panel" id="printableReport"><div class="result-heading"><p class="eyebrow">TEST COMPLETED ${r.autoSubmitted?'· AUTO SUBMITTED':''}</p><h3>Your result summary</h3><span class="result-status ${r.passed?'passed':'failed'}">${r.passed?'PASS':'NEEDS IMPROVEMENT'}</span></div><div class="result-score-grid"><div class="result-score"><strong>${r.percentage}%</strong><span>Overall score</span></div><div><strong>${r.correct}/${r.total}</strong><span>Correct</span></div><div><strong>${r.wrong}</strong><span>Wrong</span></div><div><strong>${r.skipped}</strong><span>Skipped</span></div><div><strong>${formatTime(r.timeTaken)}</strong><span>Time taken</span></div></div><h4>Category performance</h4><div class="category-results">${categoryStats.map(c=>`<div class="category-result"><div><strong>${c.cat}</strong><span>${c.right}/${c.total} · ${c.pct}%</span></div><div class="analytics-track"><div style="width:${c.pct}%"></div></div></div>`).join("")}</div><h4>Topic analysis</h4><div class="topic-columns"><div><strong>Strong topics</strong>${strong.length?strong.map(t=>`<p>✓ ${escapeHtml(t.topic)} — ${t.pct}%</p>`).join(""):'<p class="muted">No strong topic identified yet.</p>'}</div><div><strong>Topics to improve</strong>${weak.length?weak.map(t=>`<p>↗ ${escapeHtml(t.topic)} — ${t.pct}%</p>`).join(""):'<p class="muted">No weak topics in this attempt.</p>'}</div></div>${previous?`<h4>Comparison with previous test</h4><p class="comparison-line">Previous: ${previous.percentage}% · Current: ${r.percentage}% · <strong>${r.percentage-previous.percentage>=0?'+':''}${r.percentage-previous.percentage} percentage points</strong></p>`:''}<p class="muted result-date">Completed ${new Date(r.date).toLocaleString()}</p></div><div class="result-actions"><button type="button" class="primary-btn" id="downloadReport">Download PDF report</button><button type="button" class="secondary-btn" id="retakeTest">Retake test</button><button type="button" class="secondary-btn" id="reviewAnswers">Review answers</button></div><div id="answerReview" class="answer-review hidden"></div>`;
+    $("downloadReport").addEventListener("click",()=>{document.body.classList.add('printing-report');window.print();setTimeout(()=>document.body.classList.remove('printing-report'),500);});
+    $("retakeTest").addEventListener("click",showInstructions);
+    $("reviewAnswers").addEventListener("click",()=>{const box=$("answerReview");box.classList.toggle("hidden");box.innerHTML=r.questions.map((q,i)=>`<article><strong>${i+1}. ${escapeHtml(q.question)}</strong><p>Your answer: ${r.answers[i]===null?'Skipped':escapeHtml(q.options[r.answers[i]])}</p><p>Correct answer: ${escapeHtml(q.options[q.answer])}</p><small>${escapeHtml(q.explanation)}</small></article>`).join("");});
+    $("testArea").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function renderHistory() {
+    const box=$("mockHistory"); if(!box)return;
+    if(!history.length){box.innerHTML='<p class="muted">No mock tests completed yet.</p>';return;}
+    box.innerHTML=history.slice(0,10).map(r=>`<article class="history-item"><div><strong>${escapeHtml(r.category)} test</strong><small>${new Date(r.date).toLocaleString()} · ${r.correct}/${r.total} correct · ${formatTime(r.timeTaken)}</small></div><div><strong>${r.percentage}%</strong><span class="result-status ${r.passed?'passed':'failed'}">${r.passed?'PASS':'FAIL'}</span><button type="button" class="text-link" data-history="${escapeHtml(r.id)}">View result</button></div></article>`).join("");
+    box.querySelectorAll('[data-history]').forEach(btn=>btn.addEventListener('click',()=>{const record=history.find(x=>x.id===btn.dataset.history);if(record)renderResult(record);}));
+  }
+  function updateQuestionCountOptions() {
+    const categorySelect = $("testCategory");
+    const countSelect = $("questionCount");
+    if (!categorySelect || !countSelect) return;
+    const mixed = categorySelect.value === "Mixed";
+    [...countSelect.options].forEach(option => { option.disabled = !mixed && Number(option.value) > 5; });
+    if (!mixed && Number(countSelect.value) > 5) countSelect.value = "5";
+  }
+  document.addEventListener("DOMContentLoaded",()=>{
+    const start=$("startTest");
+    if(start)start.addEventListener("click",showInstructions);
+    const categorySelect=$("testCategory");
+    if(categorySelect)categorySelect.addEventListener("change",updateQuestionCountOptions);
+    updateQuestionCountOptions();
+    renderHistory();
+  });
+})();
