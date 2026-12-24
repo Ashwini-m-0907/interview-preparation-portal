@@ -36,9 +36,37 @@
   }
   function beginTest(category, duration, questions) {
     clearInterval(timerId);
-    state = { category, questions, answers: Array(questions.length).fill(null), review: Array(questions.length).fill(false), index: 0, durationSeconds: duration*60, remaining: duration*60, startedAt: Date.now(), submitted: false };
-    renderTest(); timerId = setInterval(() => { if (!state || state.submitted) return; state.remaining -= 1; const timer = $("mockTimer"); if (timer) timer.textContent = formatTime(state.remaining); if (state.remaining <= 0) submitTest(true); }, 1000);
+    const durationSeconds = duration * 60;
+    state = {
+      category,
+      questions,
+      answers: Array(questions.length).fill(null),
+      review: Array(questions.length).fill(false),
+      index: 0,
+      durationSeconds,
+      remaining: durationSeconds,
+      startedAt: Date.now(),
+      deadlineAt: Date.now() + durationSeconds * 1000,
+      submitted: false
+    };
+
+    renderTest();
+
+    timerId = setInterval(() => {
+      if (!state || state.submitted) return;
+
+      state.remaining = Math.max(
+        0,
+        Math.ceil((state.deadlineAt - Date.now()) / 1000)
+      );
+
+      const timer = $("mockTimer");
+      if (timer) timer.textContent = formatTime(state.remaining);
+
+      if (state.remaining <= 0) submitTest(true);
+    }, 1000);
   }
+
   function renderTest() {
     const area = $("testArea");
     const answered = state.answers.filter(a => a !== null).length;
