@@ -153,8 +153,16 @@
   function renderHistory() {
     const box=$("mockHistory"); if(!box)return;
     if(!history.length){box.innerHTML='<p class="muted">No mock tests completed yet.</p>';return;}
-    box.innerHTML=history.slice(0,10).map(r=>`<article class="history-item"><div><strong>${escapeHtml(r.category)} test</strong><small>${new Date(r.date).toLocaleString()} · ${r.correct}/${r.total} correct · ${formatTime(r.timeTaken)}</small></div><div><strong>${r.percentage}%</strong><span class="result-status ${r.passed?'passed':'failed'}">${r.passed?'PASS':'FAIL'}</span><button type="button" class="text-link" data-history="${escapeHtml(r.id)}">View result</button></div></article>`).join("");
-    box.querySelectorAll('[data-history]').forEach(btn=>btn.addEventListener('click',()=>{const record=history.find(x=>x.id===btn.dataset.history);if(record)renderResult(record);}));
+    box.innerHTML=history.slice(0,10).map(r=>{
+      const correctPct=r.total?Math.round(r.correct/r.total*100):0;
+      const wrongPct=r.total?Math.round(r.wrong/r.total*100):0;
+      const skippedPct=r.total?Math.round(r.skipped/r.total*100):0;
+      return `<article class="history-item history-item-detailed"><div class="history-main"><strong>${escapeHtml(r.category)} test</strong><small>${new Date(r.date).toLocaleString()}</small><p class="history-counts"><span>${r.correct} correct</span><span>${r.wrong} incorrect</span><span>${r.skipped} skipped</span></p><div class="history-score-track"><div class="history-score-fill" style="width:${correctPct}%"></div></div><small>${correctPct}% correct ? ${formatTime(r.timeTaken)} taken</small></div><div class="history-actions"><strong>${r.percentage}%</strong><span class="result-status ${r.passed?'passed':'failed'}">${r.passed?'PASS':'FAIL'}</span><button type="button" class="text-link" data-history="${escapeHtml(r.id)}">View result</button></div></article>`;
+    }).join("");
+    box.querySelectorAll('[data-history]').forEach(btn=>btn.addEventListener('click',()=>{
+      const record=history.find(x=>x.id===btn.dataset.history);
+      if(record)renderResult(record);
+    }));
   }
   function updateQuestionCountOptions() {
     const categorySelect = $("testCategory");
