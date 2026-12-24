@@ -200,6 +200,29 @@
   $("historyCategoryFilter")?.addEventListener("change",renderHistory);
   $("historySearch")?.addEventListener("input",renderHistory);
   $("historySort")?.addEventListener("change",renderHistory);
+  $("exportHistoryCSV")?.addEventListener("click",()=>{
+    if(!history.length){
+      alert("No test history available to export.");
+      return;
+    }
+    const headers=["Date","Category","Total Questions","Correct","Incorrect","Skipped","Score (%)","Time Taken (seconds)","Result"];
+    const rows=history.map(r=>[
+      r.date,r.category,r.total,r.correct,r.wrong,r.skipped,
+      r.percentage,r.timeTaken,r.passed?"PASS":"FAIL"
+    ]);
+    const csv=[headers,...rows].map(row=>
+      row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")
+    ).join("\r\n");
+    const blob=new Blob(["\\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download="mock-test-history.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  });
   $("clearHistoryFilters")?.addEventListener("click",()=>{
     const category=$("historyCategoryFilter");
     const search=$("historySearch");
