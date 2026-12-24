@@ -200,6 +200,15 @@
   $("historyCategoryFilter")?.addEventListener("change",renderHistory);
   $("historySearch")?.addEventListener("input",renderHistory);
   $("historySort")?.addEventListener("change",renderHistory);
+  $("clearHistoryFilters")?.addEventListener("click",()=>{
+    const category=$("historyCategoryFilter");
+    const search=$("historySearch");
+    const sort=$("historySort");
+    if(category)category.value="All";
+    if(search)search.value="";
+    if(sort)sort.value="newest";
+    renderHistory();
+  });
   function updateQuestionCountOptions() {
     const categorySelect = $("testCategory");
     const countSelect = $("questionCount");
