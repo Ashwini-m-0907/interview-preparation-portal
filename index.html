@@ -1,45 +1,97 @@
-﻿```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interview Preparation Portal</title>
+  <meta name="description" content="Prepare for technical, aptitude and HR interviews with PrepReady.">
+  <title>Interview Preparation Portal | PrepReady</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
   <header class="topbar">
-    <a class="brand" href="#">Prep<span>Ready</span></a>
-
+    <a class="brand" href="#dashboard">Prep<span>Ready</span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#practice">Practice</a>
-      <a href="#mock-test">Mock Test</a>
-
-      <button type="button" id="themeToggle" class="theme-toggle"
-        aria-label="Switch to dark mode">
-        🌙 Dark Mode
-      </button>
-
-      <button type="button" id="logoutButton" class="logout-btn">
-        Logout
-      </button>
+      <a href="#dashboard">Dashboard</a><a href="#practice">Practice</a><a href="#mock-test">Mock Test</a><a href="#profile">Profile</a>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark Mode</button>
+      <button type="button" id="logoutButton" class="logout-btn">Logout</button>
     </nav>
   </header>
-
   <main class="container">
-
-    <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="dashboard">
       <div>
         <p class="eyebrow">YOUR CAREER STARTS HERE</p>
-
-        <p class="welcome-greeting" id="welcomeGreeting">
-          Welcome to PrepReady!
-        </p>
-
+        <p class="welcome-greeting" id="welcomeGreeting">Welcome to PrepReady!</p>
         <h1>Prepare smarter.<br><span>Interview better.</span></h1>
-
-        <p class="hero-copy">
-          Practice
+        <p class="hero-copy">Practice technical, aptitude and HR questions, take timed mock tests and track your progress.</p>
+        <a class="primary-btn" href="#practice">Start practicing</a>
+      </div>
+      <aside class="hero-card">
+        <div class="hero-icon">✦</div><h3>Your learning snapshot</h3>
+        <div class="snapshot"><strong id="heroAnswered">0</strong><span>questions answered</span></div>
+        <div class="progress-track"><div class="progress-fill" id="heroProgress"></div></div>
+        <small>Keep practising to build your confidence.</small>
+      </aside>
+    </section>
+    <section class="section" aria-labelledby="overviewTitle">
+      <div class="section-heading"><div><h2 id="overviewTitle">Your progress</h2><p class="muted">A quick overview of your preparation.</p></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">Q</div><p>Questions answered</p><strong id="answeredCount">0</strong></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Correct answers</p><strong id="correctCount">0</strong></article>
+        <article class="stat-card"><div class="stat-icon orange">▣</div><p>Mock tests completed</p><strong id="testsCount">0</strong></article>
+        <article class="stat-card"><div class="stat-icon blue">%</div><p>Practice accuracy</p><strong id="accuracyCount">0%</strong></article>
+      </div>
+    </section>
+    <section class="section" id="practice">
+      <div class="section-heading"><div><h2>Practice questions</h2><p class="muted">Choose a category and learn one question at a time.</p></div></div>
+      <div class="category-grid">
+        <button class="category-card selected" type="button" data-category="Technical"><span class="category-icon purple">⌘</span><strong>Technical</strong><small>Programming and computer fundamentals</small><span class="card-link">Start practice →</span></button>
+        <button class="category-card" type="button" data-category="Aptitude"><span class="category-icon orange">∑</span><strong>Aptitude</strong><small>Numerical and logical reasoning</small><span class="card-link">Start practice →</span></button>
+        <button class="category-card" type="button" data-category="HR"><span class="category-icon green">◎</span><strong>HR</strong><small>Workplace and interview situations</small><span class="card-link">Start practice →</span></button>
+      </div>
+      <article class="practice-panel">
+        <div class="practice-top"><h3 id="categoryLabel">TECHNICAL PRACTICE</h3><span class="pill" id="categoryPill">Technical</span></div>
+        <p class="muted" id="questionProgress">Question 1</p>
+        <h2 id="questionText">Loading question…</h2>
+        <div class="options" id="answerOptions"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <p class="explanation hidden" id="explanation"></p>
+        <div class="practice-actions"><button class="secondary-btn" id="showAnswer" type="button">Show explanation</button><button class="primary-btn" id="nextQuestion" type="button" disabled>Next question</button></div>
+      </article>
+    </section>
+    <section class="section" id="mock-test">
+      <div class="section-heading"><div><h2>Mock test & analytics</h2><p class="muted">Take a timed test and review your performance.</p></div></div>
+      <section class="mock-section mock-module">
+        <div class="mock-intro"><p class="eyebrow">TEST YOUR READINESS</p><h2>Ready for a mock test?</h2><p class="muted">Choose your category, duration and question count. Your progress is saved in this browser.</p></div>
+        <div class="mock-controls">
+          <label for="testCategory">Category</label><select id="testCategory"><option>Technical</option><option>Aptitude</option><option>HR</option><option>Mixed</option></select>
+          <label for="testDuration">Duration</label><select id="testDuration"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select>
+          <label for="questionCount">Questions</label><select id="questionCount"><option value="5" selected>5 questions</option><option value="10">10 questions</option><option value="15">15 questions</option></select>
+          <button class="primary-btn" id="startTest" type="button">View instructions</button>
+        </div>
+        <div id="testArea" class="test-area hidden" aria-live="polite"></div>
+      </section>
+      <section class="analytics-panel" id="mockHistoryPanel">
+        <div class="section-heading"><div><h2>Test history</h2><p class="muted">Your previous mock test attempts.</p></div></div>
+        <div id="mockHistory" class="history-list"><p class="muted">No mock tests completed yet.</p></div>
+      </section>
+    </section>
+    <section class="section" id="profile">
+      <div class="section-heading"><div><h2>Your profile</h2><p class="muted">Keep your preparation details up to date.</p></div></div>
+      <article class="profile-panel">
+        <div class="profile-avatar" id="profileAvatar">S</div><div class="profile-info"><h3 id="profileName">Student Name</h3><p id="profileEmail">student@example.com</p><p class="profile-details" id="profileCourse">Course: Not specified</p><p class="profile-details" id="profileGoal">Career Goal: Not specified</p></div>
+        <button type="button" class="profile-edit-btn" id="editProfileButton">Edit profile</button>
+        <div class="profile-completion"><div class="completion-heading"><strong>Profile completion</strong><strong id="completionPercentage">0%</strong></div><div class="completion-track"><div class="completion-fill" id="completionProgress"></div></div><p id="completionMessage" class="muted">Complete your profile details.</p></div>
+      </article>
+    </section>
+    <section class="section activity-panel"><div class="section-heading"><div><h2>Recent activity</h2><p class="muted">Your latest practice activity.</p></div></div><div id="activityList" class="activity-list"><p class="activity-empty">No activity yet. Start practising!</p></div></section>
+  </main>
+  <footer><strong>PrepReady</strong><span>Build confidence, one question at a time.</span></footer>
+  <script src="js/questions.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/mock-test.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/welcome.js"></script>
+</body>
+</html>
