@@ -14,10 +14,40 @@
   let history = loadHistory();
 
   function loadHistory() {
-    try { const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); return Array.isArray(value) ? value : []; }
-    catch (_) { return []; }
+    try {
+      const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      if (!Array.isArray(value)) return [];
+      return value.filter(record =>
+        record &&
+        typeof record.id === "string" &&
+        typeof record.date === "string" &&
+        typeof record.category === "string" &&
+        Number.isFinite(record.percentage) &&
+        Number.isFinite(record.total) &&
+        Number.isFinite(record.correct) &&
+        Number.isFinite(record.wrong) &&
+        Number.isFinite(record.skipped) &&
+        Array.isArray(record.questions) &&
+        Array.isArray(record.answers)
+      ).slice(0, 50);
+    } catch (error) {
+      console.warn("Unable to load mock test history:", error);
+      return [];
+    }
   }
-  function saveHistory() { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); renderHistory(); }
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 50)));
+      renderHistory();
+      return true;
+    } catch (error) {
+      console.error("Unable to save mock test history:", error);
+      alert("Your result could not be saved in this browser. Please check available storage space.");
+      return false;
+    }
+  }
+
   function formatTime(seconds) { const m = Math.floor(seconds / 60); const s = seconds % 60; return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; }
   function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function selectedQuestions(category, count) {
