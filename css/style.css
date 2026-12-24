@@ -976,3 +976,17 @@ css
 @media(max-width:750px){.mock-workspace{grid-template-columns:1fr}.question-sidebar{order:2}.question-palette{grid-template-columns:repeat(8,1fr)}.result-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-columns{grid-template-columns:1fr}.profile-panel{grid-template-columns:auto 1fr}.profile-edit-btn{grid-column:1/-1}.history-item,.history-item>div:last-child{align-items:flex-start;flex-wrap:wrap}.mock-controls{align-items:stretch}.mock-controls label{width:100%}.mock-controls select{width:100%}}
 @media(max-width:430px){.test-instructions,.mock-live,.result-panel,.answer-review{padding:16px}.question-stage{padding:16px}.mock-question-actions{align-items:stretch;flex-direction:column}.mock-question-actions>div{justify-content:space-between}.mock-submit-row{align-items:flex-start;flex-direction:column}.result-heading{align-items:flex-start;flex-wrap:wrap}.result-score-grid strong{font-size:19px}.history-item{align-items:flex-start;flex-direction:column}.history-item>div:last-child{width:100%}}
 @media print{body.printing-report *{visibility:hidden!important}body.printing-report #printableReport,body.printing-report #printableReport *{visibility:visible!important}body.printing-report #printableReport{position:absolute;left:0;top:0;width:100%;border:0}.result-actions,header,footer{display:none!important}}
+
+/* Answer review status styling */
+.answer-review-item{padding:14px 0;border-bottom:1px solid var(--line);border-left:4px solid transparent;padding-left:14px}
+.answer-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.answer-review-status{font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.answer-review-item.correct{border-left-color:#27a66b}
+.answer-review-item.correct .answer-review-status{background:#e7f7ee;color:#187b4b}
+.answer-review-item.incorrect{border-left-color:#d94b55}
+.answer-review-item.incorrect .answer-review-status{background:#fff0f0;color:#c43e48}
+.answer-review-item.skipped{border-left-color:#e59a32}
+.answer-review-item.skipped .answer-review-status{background:#fff1dc;color:#a9650b}
+.answer-review-item p{margin:8px 0}
+.answer-review-item small{display:block;color:var(--muted);margin-top:8px}
+@media(max-width:430px){.answer-review-heading{flex-direction:column;gap:8px}}
