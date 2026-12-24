@@ -205,9 +205,20 @@
     const search=$("historySearch");
     const term=search?search.value.trim().toLowerCase():"";
     const sort=$("historySort");
+    const from=$("historyDateFrom");
+    const to=$("historyDateTo");
     const sortMode=sort?sort.value:"newest";
     if(!history.length){box.innerHTML='<p class="muted">No mock tests completed yet.</p>';return;}
-    const filtered=history.filter(r=>(selected==="All"||r.category===selected)&&(!term||r.category.toLowerCase().includes(term)||new Date(r.date).toLocaleString().toLowerCase().includes(term)));
+    const fromDate=$("historyDateFrom")?.value||"";
+    const toDate=$("historyDateTo")?.value||"";
+    const filtered=history.filter(r=>{
+      const testDate=new Date(r.date);
+      const dateKey=r.date.slice(0,10);
+      return (selected==="All"||r.category===selected)&&
+        (!term||r.category.toLowerCase().includes(term)||testDate.toLocaleString().toLowerCase().includes(term))&&
+        (!fromDate||dateKey>=fromDate)&&
+        (!toDate||dateKey<=toDate);
+    });
     filtered.sort((a,b)=>{
       if(sortMode==="oldest")return new Date(a.date)-new Date(b.date);
       if(sortMode==="highest")return b.percentage-a.percentage;
@@ -226,6 +237,8 @@
   }
   $("historyCategoryFilter")?.addEventListener("change",renderHistory);
   $("historySearch")?.addEventListener("input",renderHistory);
+  $("historyDateFrom")?.addEventListener("change",renderHistory);
+  $("historyDateTo")?.addEventListener("change",renderHistory);
   $("historySort")?.addEventListener("change",renderHistory);
   $("exportHistoryCSV")?.addEventListener("click",()=>{
     if(!history.length){
@@ -257,6 +270,8 @@
     if(category)category.value="All";
     if(search)search.value="";
     if(sort)sort.value="newest";
+    if(from)from.value="";
+    if(to)to.value="";
     renderHistory();
   });
   function updateQuestionCountOptions() {
