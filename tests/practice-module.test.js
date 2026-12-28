@@ -167,3 +167,11 @@ test("each practice category has at least ten questions", () => {
     assert.ok(items.length >= 10, `${category} needs at least ten practice questions`);
   }
 });
+
+
+test("keyboard navigation supports arrows and ignores form controls", () => {
+  const script = readFileSync(new URL("../js/script.js", import.meta.url), "utf8");
+  assert.match(script, /event\.key === "ArrowRight"/);
+  assert.match(script, /event\.key === "ArrowLeft"/);
+  assert.match(script, /INPUT\|TEXTAREA\|SELECT/);
+});
