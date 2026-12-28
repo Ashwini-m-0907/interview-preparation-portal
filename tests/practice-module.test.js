@@ -90,3 +90,12 @@ test("all practice question IDs are unique across categories", () => {
   assert.equal(ids.length, 52, "expected the expanded question bank to contain 52 questions");
   assert.equal(new Set(ids).size, ids.length);
 });
+
+
+test("question prompts are unique within each practice category", () => {
+  for (const [category, items] of Object.entries(questionBank)) {
+    const prompts = items.map(({ question }) => question.trim().toLowerCase());
+    assert.equal(prompts.length, new Set(prompts).size,
+      `duplicate question prompt found in ${category}`);
+  }
+});
