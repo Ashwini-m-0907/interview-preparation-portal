@@ -1,0 +1,21 @@
+/* Priya practice module */
+.practice-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.practice-tools label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.practice-tools input,.practice-tools select{width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--white,#fff);color:var(--ink);font:inherit}
+.practice-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.practice-toolbar button,.practice-actions button,.practice-tools button{min-height:40px}
+.practice-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.practice-progress-track{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:9px 0}
+.practice-progress-fill{height:100%;width:0;background:var(--purple);transition:width .2s ease}
+.practice-navigation{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.question-number{width:35px;height:35px;border:1px solid var(--line);border-radius:8px;background:var(--white,#fff);color:var(--ink);cursor:pointer}
+.question-number.current{outline:2px solid var(--purple);outline-offset:1px}
+.question-number.answered-correct{background:#e7f7ee;border-color:#27a66b;color:#187b4b}
+.question-number.answered-wrong{background:#fff0f0;border-color:#d94b55;color:#c43e48}
+.option.correct{border-color:#27a66b;background:#e7f7ee;color:#187b4b}
+.option.wrong{border-color:#d94b55;background:#fff0f0;color:#c43e48}
+.practice-empty{padding:18px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center}
+#completionMessage{padding:12px;background:#e7f7ee;color:#187b4b;border-radius:9px;font-weight:700}
+@media(max-width:750px){.practice-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.practice-tools{grid-template-columns:1fr}.practice-toolbar button{flex:1 1 auto}.practice-meta{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.practice-progress-fill{transition:none}}
