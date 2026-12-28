@@ -133,3 +133,11 @@ test("question prompts have no leading or trailing whitespace", () => {
       `question prompt contains surrounding whitespace for ${question.id}`);
   }
 });
+
+
+test("answer explanations have no leading or trailing whitespace", () => {
+  for (const question of questions) {
+    assert.equal(question.explanation, question.explanation.trim(),
+      `explanation contains surrounding whitespace for ${question.id}`);
+  }
+});
