@@ -69,7 +69,7 @@ test("Practice Module script has valid JavaScript syntax", () => {
 
 test("Practice Module markup contains every required control exactly once", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
   const requiredIds = [
     "categoryLabel", "categoryPill", "questionProgress", "questionText",
     "answerOptions", "feedback", "explanation", "previousQuestion",
