@@ -141,3 +141,14 @@ test("answer explanations have no leading or trailing whitespace", () => {
       `explanation contains surrounding whitespace for ${question.id}`);
   }
 });
+
+
+test("question IDs use the prefix assigned to their category", () => {
+  const prefixes = {Technical: "t-", Aptitude: "a-", HR: "h-"};
+  for (const [category, items] of Object.entries(questionBank)) {
+    for (const question of items) {
+      assert.ok(question.id.startsWith(prefixes[category]),
+        `unexpected ID prefix for ${category} question ${question.id}`);
+    }
+  }
+});
