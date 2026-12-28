@@ -6,6 +6,7 @@
   <meta name="description" content="Prepare for technical, aptitude and HR interviews with PrepReady.">
   <title>Interview Preparation Portal | PrepReady</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/practice-module.css">
 </head>
 <body>
   <header class="topbar">
@@ -50,12 +51,29 @@
       </div>
       <article class="practice-panel">
         <div class="practice-top"><h3 id="categoryLabel">TECHNICAL PRACTICE</h3><span class="pill" id="categoryPill">Technical</span></div>
+        <div class="practice-tools" aria-label="Practice filters">
+          <label for="questionSearch">Search questions<input id="questionSearch" type="search" placeholder="Search question or topic..."></label>
+          <label for="difficultyFilter">Difficulty<select id="difficultyFilter"><option value="All">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+          <label for="topicFilter">Topic<select id="topicFilter"><option value="All">All topics</option></select></label>
+          <label>Question tools<button type="button" class="secondary-btn" id="randomQuestion">Random question</button></label>
+        </div>
+        <div class="practice-toolbar">
+          <button type="button" class="secondary-btn" id="showBookmarksOnly" aria-pressed="false">Show bookmarks</button>
+          <button type="button" class="secondary-btn" id="clearPracticeFilters">Clear filters</button>
+          <span class="muted">Bookmarks: <strong id="bookmarkCount">0</strong></span>
+        </div>
+        <div class="practice-meta">
+          <span class="muted" id="categoryProgress">0 completed</span>
+          <span class="muted" id="completionMessage" hidden></span>
+        </div>
+        <div class="practice-progress-track" aria-label="Category completion"><div class="practice-progress-fill" id="categoryProgressFill"></div></div>
+        <div class="practice-navigation" id="questionNavigation" aria-label="Question navigation"></div>
         <p class="muted" id="questionProgress">Question 1</p>
         <h2 id="questionText">Loading question…</h2>
         <div class="options" id="answerOptions"></div>
         <p class="feedback" id="feedback" aria-live="polite"></p>
         <p class="explanation hidden" id="explanation"></p>
-        <div class="practice-actions"><button class="secondary-btn" id="showAnswer" type="button">Show explanation</button><button class="primary-btn" id="nextQuestion" type="button" disabled>Next question</button></div>
+        <div class="practice-actions"><button class="secondary-btn" id="previousQuestion" type="button" disabled>Previous</button><button class="secondary-btn" id="bookmarkQuestion" type="button">☆ Bookmark</button><button class="secondary-btn" id="showAnswer" type="button">Show explanation</button><button class="secondary-btn" id="retryQuestion" type="button" hidden>Retry question</button><button class="primary-btn" id="nextQuestion" type="button" disabled>Next question</button></div>
       </article>
     </section>
     <section class="section" id="mock-test">
