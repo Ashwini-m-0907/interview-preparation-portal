@@ -125,3 +125,11 @@ test("answer choices are non-empty strings", () => {
     }
   }
 });
+
+
+test("question prompts have no leading or trailing whitespace", () => {
+  for (const question of questions) {
+    assert.equal(question.question, question.question.trim(),
+      `question prompt contains surrounding whitespace for ${question.id}`);
+  }
+});
