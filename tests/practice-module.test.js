@@ -160,3 +160,10 @@ test("topic labels have no leading or trailing whitespace", () => {
       `topic contains surrounding whitespace for ${question.id}`);
   }
 });
+
+
+test("each practice category has at least ten questions", () => {
+  for (const [category, items] of Object.entries(questionBank)) {
+    assert.ok(items.length >= 10, `${category} needs at least ten practice questions`);
+  }
+});
