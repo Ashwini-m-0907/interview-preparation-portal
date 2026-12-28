@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const source = readFileSync(new URL("../js/questions.js", import.meta.url), "utf8");
 const context = {};
@@ -54,4 +56,37 @@ test("every question has at least one searchable topic and explanation", () => {
     assert.ok(question.topic.toLowerCase().length > 0);
     assert.ok(question.explanation.toLowerCase().length > 0);
   }
+});
+
+
+test("Practice Module script has valid JavaScript syntax", () => {
+  const scriptPath = new URL("../js/script.js", import.meta.url);
+  const result = spawnSync(process.execPath, ["--check", fileURLToPath(scriptPath)], {
+    encoding: "utf8"
+  });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+test("Practice Module markup contains every required control exactly once", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const requiredIds = [
+    "categoryLabel", "categoryPill", "questionProgress", "questionText",
+    "answerOptions", "feedback", "explanation", "previousQuestion",
+    "nextQuestion", "retryQuestion", "bookmarkQuestion", "showAnswer",
+    "questionNavigation", "questionSearch", "difficultyFilter", "topicFilter",
+    "showBookmarksOnly", "randomQuestion", "clearPracticeFilters",
+    "bookmarkCount", "categoryProgress", "categoryProgressFill",
+    "practiceCompletionMessage"
+  ];
+  for (const id of requiredIds) {
+    assert.equal(ids.filter((candidate) => candidate === id).length, 1,
+      `expected exactly one #${id} element in index.html`);
+  }
+});
+
+test("all practice question IDs are unique across categories", () => {
+  const ids = questions.map(({ id }) => id);
+  assert.equal(ids.length, 52, "expected the expanded question bank to contain 52 questions");
+  assert.equal(new Set(ids).size, ids.length);
 });
