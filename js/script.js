@@ -142,7 +142,8 @@ function chooseAnswer(index,button) {
     if (i === question.answer) option.classList.add("correct");
   });
   if (correct) {
-    if (!previous || !previous.correct) { stats.answered++; stats.correct++; }
+    if (!previous) stats.answered++;
+    if (!previous || !previous.correct) stats.correct++;
     $("feedback").textContent = "Correct! Well done.";
     $("feedback").className = "feedback good";
     $("retryQuestion").hidden = true;
@@ -194,8 +195,8 @@ function updatePracticeSummary() {
   $("bookmarkCount").textContent = practiceState.bookmarks.length;
   $("categoryProgress").textContent = `${completed}/${questions.length} completed · ${correct} correct · ${unanswered} unanswered`;
   $("categoryProgressFill").style.width = (questions.length ? completed/questions.length*100 : 0)+"%";
-  $("completionMessage").textContent = completed === questions.length ? "🎉 Category completed! Great work." : `${unanswered} question(s) left in this category.`;
-  $("completionMessage").hidden = completed !== questions.length;
+  $("practiceCompletionMessage").textContent = completed === questions.length ? "🎉 Category completed! Great work." : `${unanswered} question(s) left in this category.`;
+  $("practiceCompletionMessage").hidden = completed !== questions.length;
 }
 function updateTopics() {
   const select = $("topicFilter");
