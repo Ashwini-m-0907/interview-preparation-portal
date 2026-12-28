@@ -99,3 +99,10 @@ test("question prompts are unique within each practice category", () => {
       `duplicate question prompt found in ${category}`);
   }
 });
+
+
+test("every practice question provides exactly four answer choices", () => {
+  for (const question of questions) {
+    assert.equal(question.options.length, 4, `expected four choices for ${question.id}`);
+  }
+});
