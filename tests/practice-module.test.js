@@ -152,3 +152,11 @@ test("question IDs use the prefix assigned to their category", () => {
     }
   }
 });
+
+
+test("topic labels have no leading or trailing whitespace", () => {
+  for (const question of questions) {
+    assert.equal(question.topic, question.topic.trim(),
+      `topic contains surrounding whitespace for ${question.id}`);
+  }
+});
