@@ -106,3 +106,12 @@ test("every practice question provides exactly four answer choices", () => {
     assert.equal(question.options.length, 4, `expected four choices for ${question.id}`);
   }
 });
+
+
+test("answer choices are unique within each question", () => {
+  for (const question of questions) {
+    const normalized = question.options.map((option) => option.trim().toLowerCase());
+    assert.equal(normalized.length, new Set(normalized).size,
+      `duplicate answer choice for ${question.id}`);
+  }
+});
