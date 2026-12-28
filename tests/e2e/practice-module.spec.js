@@ -54,3 +54,9 @@ test("switches categories and supports keyboard navigation", async ({ page }) =>
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator("#questionText")).toHaveText(first);
 });
+
+test("toggles dark mode and stores the selected theme", async ({ page }) => {
+  await page.locator("#themeToggle").click();
+  await expect(page.locator("body")).toHaveClass(/dark-mode/);
+  expect(await page.evaluate(() => localStorage.getItem("prepReadyTheme"))).toBe("dark");
+});
