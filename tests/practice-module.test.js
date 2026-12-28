@@ -115,3 +115,13 @@ test("answer choices are unique within each question", () => {
       `duplicate answer choice for ${question.id}`);
   }
 });
+
+
+test("answer choices are non-empty strings", () => {
+  for (const question of questions) {
+    for (const option of question.options) {
+      assert.equal(typeof option, "string", `answer choice must be text for ${question.id}`);
+      assert.ok(option.trim().length > 0, `blank answer choice for ${question.id}`);
+    }
+  }
+});
