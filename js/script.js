@@ -163,10 +163,11 @@ function retryCurrentQuestion() {
   if (!question) return;
   const saved = practiceState.answers[question.id];
   if (saved && !saved.correct) {
-    delete practiceState.answers[question.id];
+    practiceState.answers[question.id] = {...saved, selected:null, retrying:true};
     persistPractice();
     renderQuestion();
     $("feedback").textContent = "Try again. Choose an answer.";
+    $("feedback").className = "feedback";
   }
 }
 function renderQuestionNavigation() {
