@@ -1,3 +1,10 @@
+ feature/pr-11-auth-theme
+﻿.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
 ﻿* {
   box-sizing: border-box;
   margin: 0;
@@ -28,10 +35,68 @@ body {
   justify-content: center;
   padding: 30px 18px;
   background: linear-gradient(135deg, #f7f8fc, #f0efff);
+main
 }
 
 .login-card {
   width: 100%;
+ feature/pr-11-auth-theme
+  max-width: 430px;
+  padding: 36px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+.login-card .brand {
+  display: inline-block;
+  margin-bottom: 28px;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.login-card h1 {
+  margin: 8px 0;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.login-card input[type="email"],
+.login-card input[type="password"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border, #d1d5db);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.login-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.login-footer {
+  margin-top: 22px;
+  text-align: center;
+=======
   max-width: 440px;
   background: var(--white);
   padding: 42px;
@@ -217,14 +282,19 @@ body {
 
 .back-link:hover {
   text-decoration: underline;
+ main
 }
 
 @media (max-width: 480px) {
   .login-card {
+feature/pr-11-auth-theme
+    padding: 24px;
+
     padding: 30px 22px;
   }
 
   .login-heading h1 {
     font-size: 24px;
+main
   }
 }
