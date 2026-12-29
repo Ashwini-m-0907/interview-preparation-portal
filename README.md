@@ -55,3 +55,16 @@ This project helps students prepare for technical,
 aptitude and HR interviews through an interactive
 web-based practice platform.
 
+
+## Mock Test & Analytics
+
+- Select Technical, Aptitude, HR or Mixed tests.
+- Choose a test duration and question count.
+- Read instructions before starting a timed test.
+- Navigate with the question palette and mark questions for review.
+- Unanswered questions are tracked; the timer automatically submits at zero.
+- Review score, correct/wrong/skipped counts, category and topic performance, time taken, and previous attempts.
+- Use **Download PDF report** and choose **Save as PDF** in the browser print dialog.
+- Test history is stored in browser Local Storage on this device.
+
+The pass threshold is 40%. The application is a static frontend demo; it does not sync test history between devices or users. Individual categories use the available five questions; Mixed mode supports up to fifteen questions.

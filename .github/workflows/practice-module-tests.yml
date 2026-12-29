@@ -1,0 +1,29 @@
+name: Practice Module Tests
+
+on:
+  pull_request:
+    paths:
+      - 'js/questions.js'
+      - 'js/script.js'
+      - 'index.html'
+      - 'tests/**'
+      - '.github/workflows/practice-module-tests.yml'
+  push:
+    branches:
+      - main
+      - 'priya/practice-question-bank-tests'
+
+jobs:
+  question-bank-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Practice Module JavaScript syntax
+        run: node --check js/script.js
+      - name: Run Practice Module tests
+        run: node --test tests/practice-module.test.js
