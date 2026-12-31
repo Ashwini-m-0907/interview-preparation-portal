@@ -23,7 +23,7 @@ A beginner-friendly interview practice website built with HTML, CSS and JavaScri
 - Browser Local Storage
 
 ## Note
-This is a frontend learning project. Login and server-side user accounts are not included.
+This is a frontend learning demo. Login uses the demo account `student@example.com` with password `PrepReady123`; it does not provide real authentication or server-side user accounts.
 
 ## Project Features
 
@@ -56,15 +56,14 @@ aptitude and HR interviews through an interactive
 web-based practice platform.
 
 
-## Mock Test & Analytics
+## Mock Tests & Results
 
 - Select Technical, Aptitude, HR or Mixed tests.
 - Choose a test duration and question count.
 - Read instructions before starting a timed test.
 - Navigate with the question palette and mark questions for review.
 - Unanswered questions are tracked; the timer automatically submits at zero.
-- Review score, correct/wrong/skipped counts, category and topic performance, time taken, and previous attempts.
+- Review score, correct/wrong/skipped counts, category and topic performance, and time taken.
 - Use **Download PDF report** and choose **Save as PDF** in the browser print dialog.
-- Test history is stored in browser Local Storage on this device.
 
-The pass threshold is 40%. The application is a static frontend demo; it does not sync test history between devices or users. Individual categories use the available five questions; Mixed mode supports up to fifteen questions.
+The pass threshold is 40%. The application is a static frontend demo. Individual categories use the available five questions; Mixed mode supports up to fifteen questions.

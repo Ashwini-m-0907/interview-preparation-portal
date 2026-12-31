@@ -1,33 +1,3 @@
- feature/pr-11-auth-theme
-﻿.login-container {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-﻿* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --ink: #20233a;
-  --muted: #73788d;
-  --purple: #6857e8;
-  --bg: #f7f8fc;
-  --line: #e9eaf2;
-  --white: #ffffff;
-  --danger: #d34b55;
-}
-
-body {
-  font-family: Inter, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.55;
-}
-
 .login-page {
   min-height: 100vh;
   display: flex;
@@ -35,87 +5,29 @@ body {
   justify-content: center;
   padding: 30px 18px;
   background: linear-gradient(135deg, #f7f8fc, #f0efff);
-main
 }
 
 .login-card {
   width: 100%;
- feature/pr-11-auth-theme
-  max-width: 430px;
-  padding: 36px;
-  background: var(--card, #ffffff);
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 16px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
-}
-
-.login-card .brand {
-  display: inline-block;
-  margin-bottom: 28px;
-  font-size: 25px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.login-card h1 {
-  margin: 8px 0;
-}
-
-.login-card form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.login-card input[type="email"],
-.login-card input[type="password"] {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border, #d1d5db);
-  border-radius: 8px;
-  font: inherit;
-}
-
-.remember-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.login-btn {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.login-error {
-  color: #dc2626;
-  font-size: 14px;
-}
-
-.login-footer {
-  margin-top: 22px;
-  text-align: center;
-=======
   max-width: 440px;
-  background: var(--white);
   padding: 42px;
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: 0 18px 55px rgba(32, 35, 58, 0.09);
 }
 
-.brand {
+.login-card .brand {
   display: inline-block;
+  margin-bottom: 34px;
   font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.8px;
   color: var(--ink);
   text-decoration: none;
-  margin-bottom: 34px;
 }
 
-.brand span {
+.login-card .brand span {
   color: var(--purple);
 }
 
@@ -123,19 +35,11 @@ main
   margin-bottom: 28px;
 }
 
-.eyebrow {
-  color: var(--purple);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  margin-bottom: 8px;
-}
-
 .login-heading h1 {
+  margin-bottom: 9px;
   font-size: 27px;
   line-height: 1.3;
   letter-spacing: -0.7px;
-  margin-bottom: 9px;
 }
 
 .login-heading > p:last-child {
@@ -149,9 +53,9 @@ main
 
 .form-group label {
   display: block;
+  margin-bottom: 8px;
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 8px;
 }
 
 .form-group input {
@@ -163,8 +67,8 @@ main
   outline: none;
   background: #fff;
   color: var(--ink);
+  font: inherit;
   font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus {
@@ -182,10 +86,10 @@ main
 
 .toggle-password {
   position: absolute;
-  right: 12px;
   top: 50%;
+  right: 12px;
   transform: translateY(-50%);
-  border: none;
+  border: 0;
   background: transparent;
   color: var(--purple);
   font-size: 12px;
@@ -195,8 +99,8 @@ main
 
 .login-options {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   margin: 8px 0 18px;
 }
@@ -215,7 +119,7 @@ main
 }
 
 .text-button {
-  border: none;
+  border: 0;
   background: transparent;
   color: var(--purple);
   font-size: 12px;
@@ -225,21 +129,19 @@ main
 
 .login-button {
   width: 100%;
-  height: 48px;
-  border: none;
+  min-height: 48px;
+  border: 0;
   border-radius: 9px;
   background: var(--purple);
-  color: white;
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 7px 18px rgba(104, 87, 232, 0.2);
-  transition: background 0.2s, transform 0.2s;
 }
 
 .login-button:hover {
   background: #5545d2;
-  transform: translateY(-1px);
 }
 
 .login-button:focus-visible,
@@ -251,50 +153,45 @@ main
 
 .field-error {
   display: block;
-  color: var(--danger);
-  font-size: 11px;
-  margin-top: 5px;
   min-height: 15px;
+  margin-top: 5px;
+  color: var(--danger, #d34b55);
+  font-size: 11px;
 }
 
 .login-message {
   min-height: 20px;
-  font-size: 12px;
   margin-bottom: 10px;
+  font-size: 12px;
 }
 
 .login-footer {
-  text-align: center;
+  margin-top: 25px;
   color: var(--muted);
   font-size: 12px;
-  margin-top: 25px;
+  text-align: center;
 }
 
 .back-link {
   display: block;
-  text-align: center;
+  margin-top: 15px;
   color: var(--purple);
   font-size: 12px;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
-  margin-top: 15px;
 }
 
 .back-link:hover {
   text-decoration: underline;
- main
 }
 
 @media (max-width: 480px) {
   .login-card {
-feature/pr-11-auth-theme
-    padding: 24px;
-
     padding: 30px 22px;
   }
 
   .login-heading h1 {
     font-size: 24px;
-main
   }
 }

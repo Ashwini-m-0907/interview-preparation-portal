@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -59,12 +59,16 @@ test("every question has at least one searchable topic and explanation", () => {
 });
 
 
-test("Practice Module script has valid JavaScript syntax", () => {
-  const scriptPath = new URL("../js/script.js", import.meta.url);
-  const result = spawnSync(process.execPath, ["--check", fileURLToPath(scriptPath)], {
-    encoding: "utf8"
-  });
-  assert.equal(result.status, 0, result.stderr || result.stdout);
+test("all application scripts have valid JavaScript syntax", () => {
+  const scriptDirectory = new URL("../js/", import.meta.url);
+  for (const filename of readdirSync(scriptDirectory)) {
+    if (!filename.endsWith(".js")) continue;
+    const scriptPath = new URL(`../js/${filename}`, import.meta.url);
+    const result = spawnSync(process.execPath, ["--check", fileURLToPath(scriptPath)], {
+      encoding: "utf8"
+    });
+    assert.equal(result.status, 0, `${filename}: ${result.stderr || result.stdout}`);
+  }
 });
 
 test("Practice Module markup contains every required control exactly once", () => {

@@ -13,6 +13,16 @@ test("loads the Practice Module with a question and answer options", async ({ pa
   await expect(page.locator("#questionText")).not.toContainText("Loading question");
   await expect(page.locator("#answerOptions .option")).toHaveCount(4);
   await expect(page.locator("#questionProgress")).toContainText("Question 1");
+  await expect(page.locator("#retryQuestion")).toBeHidden();
+});
+
+test("does not render test history", async ({ page }) => {
+  await expect(page.locator("#mockHistoryPanel")).toHaveCount(0);
+  await expect(page.getByText("Test history", { exact: true })).toHaveCount(0);
+});
+
+test("does not show the time-based greeting", async ({ page }) => {
+  await expect(page.locator("#welcomeGreeting")).toHaveCount(0);
 });
 
 test("moves between questions with Previous and Next", async ({ page }) => {
@@ -59,4 +69,35 @@ test("toggles dark mode and stores the selected theme", async ({ page }) => {
   await page.locator("#themeToggle").click();
   await expect(page.locator("body")).toHaveClass(/dark-mode/);
   expect(await page.evaluate(() => localStorage.getItem("prepReadyTheme"))).toBe("dark");
+});
+
+test("keeps profile and recent activity readable in dark mode", async ({ page }) => {
+  await page.locator("#themeToggle").click();
+  await expect(page.locator(".profile-panel")).toHaveCSS("background-color", "rgb(36, 38, 58)");
+  await expect(page.locator("#profileName")).toHaveCSS("color", "rgb(241, 242, 248)");
+  await expect(page.locator(".activity-panel")).toHaveCSS("background-color", "rgb(36, 38, 58)");
+  await expect(page.locator(".activity-empty")).toHaveCSS("background-color", "rgb(48, 50, 73)");
+  await expect(page.locator(".activity-empty")).toHaveCSS("color", "rgb(181, 185, 202)");
+});
+
+test("shows the correct login action for the current session", async ({ page }) => {
+  await expect(page.locator("#loginLink")).toBeVisible();
+  await expect(page.locator("#logoutButton")).toBeHidden();
+
+  await page.evaluate(() => sessionStorage.setItem("prepReadyLoggedIn", "true"));
+  await page.reload();
+
+  await expect(page.locator("#loginLink")).toBeHidden();
+  await expect(page.locator("#logoutButton")).toBeVisible();
+});
+
+test("logs out and clears the session", async ({ page }) => {
+  await page.evaluate(() => sessionStorage.setItem("prepReadyLoggedIn", "true"));
+  await page.reload();
+  await expect(page.locator("#logoutButton")).toBeVisible();
+
+  await page.locator("#logoutButton").click();
+  await expect(page).toHaveURL(/login\.html$/);
+  await expect(page.locator("#loginForm")).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem("prepReadyLoggedIn"))).toBeNull();
 });
