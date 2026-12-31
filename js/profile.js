@@ -1,4 +1,3 @@
-javascript
 // PrepReady - Student Profile
 
 document.addEventListener("DOMContentLoaded", () => {
